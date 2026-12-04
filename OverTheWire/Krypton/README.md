@@ -1,5 +1,9 @@
-Level 0 → Level 1
-Getting the Password
+# OverTheWire Krypton Walkthrough
+
+## Level 0 → Level 1
+
+### Getting the Password
+
 The password is provided in Base64 format. Base64 is an encoding method, not encryption, so we don't need any key to retrieve the original text. We can simply decode it using a command in the terminal.
 ### Level 0 → Level 1
 
@@ -71,15 +75,15 @@ ROTTEN
 ```
 Command used:
 cat krypton2 | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+
 The tr command translates characters from one set to another. Here, it shifts each alphabetic character by 13 positions, reversing the ROT13 transformation.
+
 After running the command, the encrypted text was converted into readable text, revealing the Level 2 password.
+
 What I learned: ROT13 is a substitution cipher in which each letter is replaced by the letter 13 positions ahead. The same process can be used to encrypt and decrypt the message.
+
 In level 2 use only ROTTEN not the entire keyword
 
-Level 2 → Level 3
-In this level, I was introduced to the Caesar cipher, a type of substitution cipher where each letter is shifted by a fixed number of positions in the alphabet.
-Unlike the previous challenge, the encryption key is not provided directly. However, the challenge provides an encrypt program that allows us to encrypt our own text using the same key.
-The interesting part of this challenge is that instead of trying different shifts manually, we can use the provided program to discover the substitution pattern.
  ## Level 2 → Level 3
 
 ### Understanding the Caesar Cipher
@@ -314,9 +318,6 @@ The decrypted message reveals the password for the next level.
 CAESARISEASY
 ```
 When I use /krypton/krypton2/encrypt ptext it gives a ciphertext and yupppp!  I found the pattern .
-
-Level 3 → Level 4
-In this level I found some files name found1,found2,found3
  
 ---
 
@@ -496,7 +497,7 @@ The output was becoming more readable, revealing parts of the original message. 
 
 And the key is BRUTE
 
-Level 4 → Level 5
+##Level 4 → Level 5
 
 If you don’t understand the level here it is
 
@@ -514,23 +515,37 @@ This is the formula
 C = (P + K) mod 26
 
 Where:
+
 •	C represents the ciphertext.
+
 •	P represents the numerical value of the plaintext letter.
+
 •	K represents the numerical value of the key letter.
+
 •	mod 26 ensures that the result stays within the range of 0–25.(because alphabet has 26 letters)
 
 For example, let's encrypt the first two letters:
+
 First letter:
+
 •	P = 15
+
 •	G = 6
+
 •	15 + 6 = 21
+
 •	21 represents V.
 
 Second letter:
+
 •	R = 17
+
 •	O = 14
+
 •	17 + 14 = 31
+
 •	31 mod 26 = 5
+
 •	5 represents F.
 
 Following the same process for the remaining letters produces the ciphertext.
@@ -734,8 +749,6 @@ python3 vigenere_decoder.py /krypton/krypton4/krypton5 FREKEY
 **Output:**
 
 ```text
-Decoding file '/krypton/krypton4/krypton5' with key 'FREKEY':
-
 CLEARTEXT
 ```
 
